@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "notes": "Lengths are stored in cm; the app may display inches. Instructions for each site are in measurement-protocol.md.",
+  "session_fields": [
+    {
+      "id": "measured_at",
+      "type": "datetime"
+    },
+    {
+      "id": "unit_display",
+      "type": "enum",
+      "options": [
+        "cm",
+        "in"
+      ]
+    },
+    {
+      "id": "conditions_note",
+      "type": "text",
+      "optional": true
+    }
+  ],
+  "fields": [
+    {
+      "id": "height",
+      "label": "Height",
+      "unit": "cm",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "first_assessment"
+    },
+    {
+      "id": "weight",
+      "label": "Weight",
+      "unit": "kg",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "resting_heart_rate",
+      "label": "Resting heart rate",
+      "unit": "bpm",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "bp_systolic",
+      "label": "Blood pressure (systolic)",
+      "unit": "mmHg",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "bp_diastolic",
+      "label": "Blood pressure (diastolic)",
+      "unit": "mmHg",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "wingspan",
+      "label": "Wingspan",
+      "unit": "cm",
+      "sides": "one",
+      "group": "basics",
+      "frequency": "first_assessment",
+      "optional": true
+    },
+    {
+      "id": "neck",
+      "label": "Neck",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "shoulders",
+      "label": "Shoulders",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "chest_around",
+      "label": "Chest (around)",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "chest_across",
+      "label": "Chest (across)",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "trapezius",
+      "label": "Trapezius",
+      "unit": "cm",
+      "sides": "one",
+      "group": "upper_body",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "bicep_relaxed",
+      "label": "Bicep (relaxed)",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "bicep_flexed",
+      "label": "Bicep (flexed)",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "forearm",
+      "label": "Forearm",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "upper_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "wrist",
+      "label": "Wrist",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "upper_body",
+      "frequency": "first_assessment"
+    },
+    {
+      "id": "waist",
+      "label": "Waist",
+      "unit": "cm",
+      "sides": "one",
+      "group": "midsection",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "stomach",
+      "label": "Stomach",
+      "unit": "cm",
+      "sides": "one",
+      "group": "midsection",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "hip",
+      "label": "Hip",
+      "unit": "cm",
+      "sides": "one",
+      "group": "midsection",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "upper_thigh",
+      "label": "Upper thigh",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "lower_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "mid_thigh",
+      "label": "Mid-thigh",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "lower_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "knee",
+      "label": "Knee",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "lower_body",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "calf",
+      "label": "Calf",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "lower_body",
+      "frequency": "every_assessment"
+    },
+    {
+      "id": "ankle",
+      "label": "Ankle",
+      "unit": "cm",
+      "sides": "left_right",
+      "group": "lower_body",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "skinfold_chest",
+      "label": "Chest skinfold",
+      "unit": "mm",
+      "sides": "right",
+      "group": "skinfolds",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "skinfold_abdomen",
+      "label": "Abdomen skinfold",
+      "unit": "mm",
+      "sides": "right",
+      "group": "skinfolds",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "skinfold_thigh",
+      "label": "Thigh skinfold",
+      "unit": "mm",
+      "sides": "right",
+      "group": "skinfolds",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "skinfold_triceps",
+      "label": "Triceps skinfold",
+      "unit": "mm",
+      "sides": "right",
+      "group": "skinfolds",
+      "frequency": "every_assessment",
+      "optional": true
+    },
+    {
+      "id": "skinfold_suprailiac",
+      "label": "Suprailiac skinfold",
+      "unit": "mm",
+      "sides": "right",
+      "group": "skinfolds",
+      "frequency": "every_assessment",
+      "optional": true
+    }
+  ]
+}
