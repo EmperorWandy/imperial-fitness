@@ -5,11 +5,18 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../measurements/indicators.dart';
 
-/// Placeholder brand colour until the logo and colours are designed.
-const brandSeed = Color(0xFF1F6E4A);
+/// Brand colours, matching the logo (see assets/README.md).
+const brandPurple = Color(0xFF4B2A7B); // Royal Purple
+const brandGold = Color(0xFFD4A017); // Imperial Gold
+const brandSeed = brandPurple;
 
 ThemeData buildTheme() => ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: brandSeed),
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: brandSeed,
+        primary: brandPurple,
+        secondary: brandGold,
+        onSecondary: const Color(0xFF2A1A00),
+      ),
       useMaterial3: true,
       inputDecorationTheme: const InputDecorationTheme(
         border: OutlineInputBorder(),
