@@ -11,6 +11,23 @@ Font: **Montserrat** (ExtraBold for the name, SemiBold for the motto). In the SV
 
 Motto: **Measure. Move. Master.** Second line for marketing: **Fitness for Every Body.**
 
+## Where the tagline goes
+
+**Use the tagline in these places:**
+
+- The full logo (already included in `imperial-fitness-logo` and `imperial-fitness-logo-horizontal`)
+- The welcome screen on first launch, under the logo
+- The Google Play listing: short description and feature graphic
+- Marketing: social media, flyers, posters, the website
+
+**Do not put the tagline in these places:**
+
+- The home screen or any everyday screen: these are for the user's data and next action
+- App bars, menus or settings
+- The launcher icon: crown only, as text is unreadable at icon size
+
+**Language:** keep "Measure. Move. Master." in English everywhere, including when the app is set to Pidgin, so the brand stays recognisable. "Your Body Na Your Kingdom" is a separate Pidgin line for social media campaigns only. It is not a translation of the tagline and does not appear in the app.
+
 ## Files
 
 ### `brand/logo/`
