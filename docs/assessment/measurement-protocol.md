@@ -21,7 +21,7 @@ Repeat the full set at the first assessment and every 4 weeks after.
 | Height | Barefoot, back against a wall, eyes looking straight ahead | One |
 | Weight (kg) | Same scale each time, light clothing | One |
 | Resting heart rate (bpm) | Seated, after 5 min quiet rest, count beats for 60 s | One |
-| Blood pressure (mmHg) | Seated, after the 5 min rest, arm supported at heart level | One |
+| Blood pressure (mmHg) | Seated, after the 5 min rest, arm supported at heart level. 3 readings 1 min apart; the average of the 2nd and 3rd is saved (see blood-pressure.md) | One |
 | Wingspan | Arms out level at shoulder height, fingertip to fingertip. First visit only | One |
 
 ## 3. Upper body

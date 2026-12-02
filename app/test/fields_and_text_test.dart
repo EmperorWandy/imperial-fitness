@@ -72,7 +72,10 @@ void main() {
           const FlowOptions(sex: Sex.male, hasCallipers: false, previous: null));
       expect(steps.any((f) => f.group == 'skinfolds'), isFalse);
       expect(steps.first.id, 'height');
-      expect(steps.length, 24);
+      // 29 fields, minus 5 skinfolds, minus bp_diastolic (asked on the
+      // same step as bp_systolic).
+      expect(steps.length, 23);
+      expect(steps.any((f) => f.id == 'bp_diastolic'), isFalse);
     });
 
     test('callipers: only the 3 sites for that sex', () {

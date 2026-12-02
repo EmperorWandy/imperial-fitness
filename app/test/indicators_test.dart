@@ -124,14 +124,7 @@ void main() {
     });
   });
 
-  group('Blood pressure check', () {
-    test('screening cut-offs', () {
-      expect(bloodPressureRisk(systolic: 120, diastolic: 80), RiskLevel.healthy);
-      expect(bloodPressureRisk(systolic: 160, diastolic: 90), RiskLevel.increased);
-      expect(bloodPressureRisk(systolic: 150, diastolic: 110), RiskLevel.high);
-      expect(bloodPressureRisk(systolic: 120), isNull);
-    });
-  });
+  // Blood pressure rules are tested in test/blood_pressure_test.dart.
 
   group('Readings rules', () {
     test('two close readings are averaged', () {

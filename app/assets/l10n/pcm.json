@@ -63,10 +63,10 @@
   "meas.field.weight.how": "Use the same scale every time and wear light cloth.",
   "meas.field.resting_heart_rate.label": "Heartbeat when you rest",
   "meas.field.resting_heart_rate.how": "Sidon quiet for 5 minutes, then count your heartbeat for 60 seconds.",
-  "meas.field.bp_systolic.label": "Blood pressure (top number)",
-  "meas.field.bp_systolic.how": "Sidon for 5 minutes first. Put your hand for table, for the level of your heart. Write the top number.",
+  "meas.field.bp_systolic.label": "Blood pressure",
+  "meas.field.bp_systolic.how": "Sidon for 5 minutes first. Put your hand for table, for the level of your heart. Take 3 readings, 1 minute between each one, and write the top and bottom number for each.",
   "meas.field.bp_diastolic.label": "Blood pressure (bottom number)",
-  "meas.field.bp_diastolic.how": "From the same reading, write the bottom number.",
+  "meas.field.bp_diastolic.how": "You go write am with the top number for the blood pressure step.",
   "meas.field.wingspan.label": "Arm spread",
   "meas.field.wingspan.how": "Spread your two hands straight for shoulder level. Measure from the tip of one finger reach the tip of the other one. Na only first time.",
   "meas.field.neck.label": "Neck",
@@ -159,9 +159,6 @@
   "res.bmi.note": "BMI no fit separate muscle from fat, so look am together with your waist and body fat.",
 
   "res.bp.title": "Blood pressure",
-  "res.bp.healthy": "E no reach the danger level.",
-  "res.bp.increased": "Your blood pressure high. Do only light exercise and check with health worker.",
-  "res.bp.high": "Your blood pressure high well well. Abeg see doctor before you do any exercise.",
 
   "res.sides.title": "Left and right balance",
   "res.sides.ok": "All your left and right readings near each other (no pass 1.3 cm or 0.5 in). Your body balance well.",
@@ -176,5 +173,142 @@
   "res.level.healthy": "E dey okay",
   "res.level.increased": "Risk dey",
   "res.level.high": "Big risk",
-  "res.level.estimate": "Na guess"
+  "res.level.estimate": "Na guess",
+
+  "home.bp_button": "Check your blood pressure",
+  "home.plan_button": "Heart health plan",
+  "home.last_bp": "Your last blood pressure: {value} mmHg",
+
+  "bp.title": "Check your blood pressure",
+
+  "bp.prep.title": "Before you start",
+
+  "bp.prep1": "For 30 minutes before, no smoke, no drink coffee and no do exercise. If you wan ease yourself, go toilet first.",
+
+  "bp.prep2": "Sidon for quiet place, make your back rest for chair and your two legs flat for ground. Rest for 5 minutes and no talk.",
+
+  "bp.prep3": "Use the hand wey you no dey take write. Put am for table so the cuff dey the level of your heart.",
+
+  "bp.prep4": "Use cuff wey fit your arm. If the cuff too small, the reading go high pass how e suppose be.",
+
+  "bp.prep5": "Take 3 readings, 1 minute between each one. The app go use the average of the 2nd and 3rd one.",
+
+  "bp.reading_n": "Reading {n}",
+
+  "bp.top": "Top",
+
+  "bp.bottom": "Bottom",
+
+  "bp.pulse": "Pulse",
+
+  "bp.pulse_optional": "Pulse no compulsory. Write am if your machine show am.",
+
+  "bp.need_three": "Write the top and bottom number for all the 3 readings.",
+
+  "bp.check_numbers": "Some numbers no look correct. The top number suppose big pass the bottom one. Check am again.",
+
+  "bp.save": "Save am and see the result",
+
+  "bp.done": "E don finish",
+
+  "bp.result.title": "Your blood pressure",
+  "bp.result.value": "{value} mmHg",
+  "bp.result.from": "Na the average of reading 2 and 3.",
+  "bp.result.map": "Mean arterial pressure (MAP): {value} mmHg",
+  "bp.result.pulse": "Pulse: {value} beats for one minute",
+
+  "bp.history.title": "The ones wey you don check before",
+  "bp.history.none": "You never check before.",
+
+  "bp.level.normal": "E normal",
+  "bp.level.raised": "E don rise small",
+  "bp.level.high": "E high",
+  "bp.level.veryHigh": "E high well well",
+  "bp.level.severe": "Danger",
+
+  "bp.msg.normal": "Your blood pressure dey normal. Dey move your body make e stay like that.",
+  "bp.msg.raised": "Your blood pressure don pass normal small, but e never reach high. Exercise wey no too hard, like the Heart health plan, fit bring am down. Check am again after 4 weeks.",
+  "bp.msg.high": "Your blood pressure don reach the high level (140/90 or pass).",
+  "bp.msg.veryHigh": "Your blood pressure high well well (160/100 or pass).",
+  "bp.msg.severe": "Your blood pressure high reach danger level (180/110 or pass).",
+
+  "bp.advice.recheck": "Check am again another day inside this one week. If e still be 140/90 or pass, go see doctor.",
+  "bp.advice.seeDoctor": "Na the second day wey e be 140/90 or pass. Abeg go see doctor or go health centre make dem check am, and ask dem before you start the Heart health plan.",
+  "bp.advice.seeDoctorSoon": "Abeg go see doctor quick quick. Till then, do only light exercise like small easy waka.",
+  "bp.advice.doctorBeforeExercise": "Abeg no do any exercise until doctor talk say e safe. If your chest dey pain you, your head dey pain you well well, you no fit breathe well, or one side of your body weak, go hospital now now.",
+
+  "plan.title": "Heart health plan",
+
+  "plan.intro": "8 weeks of fast waka and aerobics wey no get jumping, 3 times every week. Each one go take 30 to 40 minutes, with warm-up and cool-down.",
+
+  "plan.who": "Na for adults wey their blood pressure don rise small (120/80 reach 139/89) and wey no dey take blood pressure medicine.",
+
+  "plan.your_numbers": "Your numbers",
+
+  "plan.age": "How old you be?",
+
+  "plan.rhr": "Resting heart rate (beats for one minute)",
+
+  "plan.rhr_hint": "Sidon quiet for 5 minutes, then count your pulse for 60 seconds. You fit also use the pulse wey your blood pressure machine show.",
+
+  "plan.max_hr": "Your maximum heart rate (na guess): {value} beats for one minute",
+
+  "plan.enter_numbers": "Write your age and resting heart rate make you see your target heart rate for every week.",
+
+  "plan.bad_numbers": "Check your numbers. Age suppose be 16 reach 99, and resting heart rate 35 reach 110.",
+
+  "plan.week0": "Before week 1, check your blood pressure. Check am again after week 8 make you see how e don change.",
+
+  "plan.week_title": "Week {n}",
+
+  "plan.phase.familiarisation": "Starting small small",
+  "plan.phase.progression": "Adding am up",
+  "plan.phase.maintenance": "Keeping am steady",
+
+  "plan.week.minutes": "{minutes} minutes of fast waka or aerobics, 3 times this week",
+  "plan.week.minutes_range": "{min} reach {max} minutes of fast waka or aerobics, 3 times this week",
+  "plan.week.hrr": "How hard: {low}% reach {high}% of your heart rate reserve",
+  "plan.week.zone": "Target heart rate: {low} reach {high} beats for one minute",
+  "plan.week.rpe": "How hard e suppose feel: {rpe} for the 6 to 20 scale",
+
+  "plan.session.title": "Every session",
+  "plan.session.warmup": "Warm-up, 5 minutes: match for one place, then waka slowly. Add heel-to-toe waka, roll your shoulder, turn your arm round, turn your body small small and turn your ankle.",
+  "plan.session.main": "Main part: fast waka, mix am with moves wey one leg go always dey ground: match and swing your hand, step-touch, heel dig, toe tap, raise knee, grapevine, side step, hamstring curl and small squat.",
+  "plan.session.cooldown": "Cool-down, 5 minutes: waka slowly, then stretch your calf, thigh, hip, chest and shoulder. Hold each stretch for 20 to 30 seconds.",
+  "plan.session.music": "You fit do the moves with music wey you like, even Naija music, wey the beat no too fast, no too slow.",
+
+  "plan.checks.title": "Check yourself for 10, 20 and 30 minutes",
+  "plan.checks.hr": "Heart rate: you dey inside this week target?",
+  "plan.checks.rpe": "How hard: how e dey feel for the 6 to 20 scale? Aim for this week number.",
+  "plan.checks.talk": "Talk test: you suppose fit talk short short sentence, but you no fit sing.",
+
+  "plan.stop.title": "Stop immediately if you feel",
+  "plan.stop.list": "Chest pain, if breath dey catch you well well, if your head dey turn, or if you wound yourself. If the chest pain no stop after you rest, find doctor now now.",
+
+  "plan.bp_warning.seeDoctor": "Your last blood pressure check talk say make you see doctor. Abeg ask doctor before you start this plan.",
+  "plan.bp_warning.seeDoctorSoon": "Your last blood pressure reach 160/100 or pass. Abeg see doctor before you start this plan.",
+  "plan.bp_warning.doctorBeforeExercise": "Your last blood pressure reach 180/110 or pass. No start this plan until doctor talk say e safe.",
+
+  "why.title": "Why we dey do am?",
+  "why.source": "Where e come from: {sources}",
+  "why.bp_method.text": "The first reading dey usually high small as your body never settle, so the app dey use the average of the 2nd and 3rd. Na the same method dem use for one 8-week study of Lagos teachers, and na wetin international guidelines talk.",
+  "why.bp_method.source": "Akinwande (2026); Unger et al. (2020)",
+  "why.bp_levels.text": "The levels follow the study own: under 120/80 na normal, 120/80 reach 139/89 don rise small. Blood pressure wey don rise plenty for Naija, and many people wey get am no know.",
+  "why.bp_levels.source": "Akinwande (2026); Chobanian et al. (2003); Adeloye et al. (2021)",
+  "why.bp_doctor.text": "Blood pressure dey change every day, so one high reading no reach. If e be 140/90 or pass for two different days, na there doctors dey confirm say blood pressure high.",
+  "why.bp_doctor.source": "Akinwande (2026); Unger et al. (2020); World Health Organization (2021)",
+  "why.bp_small_drop.text": "Even small drop get value. For big treatment studies, every 5 mmHg wey the top number come down reduce the risk of big heart problem and stroke by about one out of ten.",
+  "why.bp_small_drop.source": "Blood Pressure Lowering Treatment Trialists' Collaboration (2021)",
+  "why.map.text": "MAP na the average pressure wey dey push blood round your body for one heartbeat. Dem dey calculate am as the bottom number plus one third of the gap between top and bottom.",
+  "why.map.source": "Akinwande (2026)",
+  "why.plan.text": "This plan come from one 8-week study of Lagos teachers wey their blood pressure don rise small. Studies for the whole world and for Africa show say regular aerobic exercise wey no too hard dey bring blood pressure down.",
+  "why.plan.source": "Akinwande (2026); Edwards et al. (2023); Leeyio et al. (2025)",
+  "why.plan_dose.text": "Three sessions of 30 minutes every week na wetin the study use. World Health Organization talk say make adults do at least 150 minutes of exercise wey no too hard every week, so if you waka for the other days, e go add to the benefit.",
+  "why.plan_dose.source": "Akinwande (2026); Bull et al. (2020); Pescatello et al. (2019)",
+  "why.hr_zone.text": "We calculate your target from your age and resting heart rate (the Karvonen method). Maximum heart rate na 206.9 minus 0.67 times your age. 40% reach 59% of your heart rate reserve na exercise wey no too hard, no too easy.",
+  "why.hr_zone.source": "Karvonen, Kentala and Mustala (1957); Tanaka, Monahan and Seals (2001); American College of Sports Medicine (2021)",
+  "why.effort.text": "Heart rate, the 6 to 20 scale and the talk test na the three checks wey the study use. If you no get heart rate machine, the scale and the talk test still dey work.",
+  "why.effort.source": "Akinwande (2026); Borg (1982); American College of Sports Medicine (2021)",
+  "why.moves.text": "The warm-up, main moves and cool-down na the ones wey the study use, and dem come from one walking-for-fitness book wey University of Lagos professor write. Lagos studies don also use aerobic dance with Naija music for workers and staff.",
+  "why.moves.source": "Akinwande (2026); Otinwa (2010); Otinwa and Akinyemi (2019); Awopetu, Esan, Adebero and Ademola (2018)"
 }

@@ -180,16 +180,8 @@ bool isSideDifferenceFlagged(double leftCm, double rightCm) =>
     sideDifference(leftCm, rightCm) > sideDifferenceFlagCm;
 
 // ---------------------------------------------------------------------------
-// Blood pressure safety check
+// Blood pressure
 // ---------------------------------------------------------------------------
 //
-// Uses the same cut-offs as the health screening draft
-// (design/onboarding-and-screening.md): 180/110 or above is red, 160/100
-// up to 179/109 is amber. These are marked for the owner to confirm.
-
-RiskLevel? bloodPressureRisk({int? systolic, int? diastolic}) {
-  if (systolic == null || diastolic == null) return null;
-  if (systolic >= 180 || diastolic >= 110) return RiskLevel.high;
-  if (systolic >= 160 || diastolic >= 100) return RiskLevel.increased;
-  return RiskLevel.healthy;
-}
+// Blood pressure levels now live in lib/heart/blood_pressure.dart, which
+// follows docs/assessment/blood-pressure.md.
