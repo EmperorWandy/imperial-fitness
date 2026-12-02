@@ -7,6 +7,7 @@
 // This file only works out numbers and picks translation keys. The results
 // screen turns them into text in the user's language.
 
+import '../heart/blood_pressure.dart';
 import 'field_def.dart';
 import 'indicators.dart';
 import 'session.dart';
@@ -36,7 +37,7 @@ class MeasurementResults {
     this.bmiRisk,
     this.systolic,
     this.diastolic,
-    this.bpRisk,
+    this.bpLevel,
     this.sideFlags = const [],
     this.sidesChecked = 0,
     this.apeIndexCm,
@@ -65,7 +66,7 @@ class MeasurementResults {
 
   final int? systolic;
   final int? diastolic;
-  final RiskLevel? bpRisk;
+  final BpLevel? bpLevel;
 
   final List<SideFlag> sideFlags;
 
@@ -129,7 +130,7 @@ MeasurementResults buildResults(MeasurementSession s, List<FieldDef> fields) {
   // 1. BMI.
   final bmiValue = bmi(weightKg: weight, heightCm: height);
 
-  // Blood pressure safety check.
+  // Blood pressure: stored as the average of readings 2 and 3.
   final sys = s.value('bp_systolic')?.round();
   final dia = s.value('bp_diastolic')?.round();
 
@@ -164,7 +165,7 @@ MeasurementResults buildResults(MeasurementSession s, List<FieldDef> fields) {
     bmiRisk: bmiValue == null ? null : bmiRisk(bmiValue),
     systolic: sys,
     diastolic: dia,
-    bpRisk: bloodPressureRisk(systolic: sys, diastolic: dia),
+    bpLevel: (sys == null || dia == null) ? null : bpLevel(sys, dia),
     sideFlags: flags,
     sidesChecked: checked,
     apeIndexCm: apeIndex(wingspanCm: s.value('wingspan'), heightCm: height),

@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:imperial_fitness/heart/bp_store.dart';
 import 'package:imperial_fitness/l10n/strings.dart';
 import 'package:imperial_fitness/main.dart';
 import 'package:imperial_fitness/measurements/field_def.dart';
@@ -66,10 +67,12 @@ void main() {
 
     final texts = loadTexts();
     final store = InMemoryMeasurementStore();
+    final bpStore = InMemoryBpStore();
     await tester.pumpWidget(ImperialFitnessApp(
       language: LanguageController(texts),
       fields: fields,
       store: store,
+      bpStore: bpStore,
     ));
     await tester.pumpAndSettle();
 
@@ -87,7 +90,7 @@ void main() {
 
     final steps = stepsFor(
         fields, const FlowOptions(sex: Sex.male, hasCallipers: false, previous: null));
-    expect(steps.length, 24);
+    expect(steps.length, 23);
 
     for (var i = 0; i < steps.length; i++) {
       final f = steps[i];
@@ -102,7 +105,16 @@ void main() {
         expect(find.byKey(const Key('error')), findsOneWidget);
       }
 
-      for (final key in f.valueKeys) {
+      if (f.id == 'bp_systolic') {
+        // Three readings; the saved value is the average of the 2nd and 3rd.
+        const readings = [[136, 88, 74], [130, 84, 70], [126, 80, 66]];
+        for (var r = 0; r < 3; r++) {
+          await tester.enterText(find.byKey(Key('bp.top.$r')), '${readings[r][0]}');
+          await tester.enterText(find.byKey(Key('bp.bottom.$r')), '${readings[r][1]}');
+          await tester.enterText(find.byKey(Key('bp.pulse.$r')), '${readings[r][2]}');
+        }
+      }
+      for (final key in f.id == 'bp_systolic' ? const <String>[] : f.valueKeys) {
         final v = sample[key]!;
         await tester.enterText(find.byKey(Key('$key.0')), '$v');
         if (f.takesTwoReadings) {
@@ -134,6 +146,11 @@ void main() {
     expect(saved.value('waist'), closeTo(92, 1e-9));
     expect(saved.value('bicep_relaxed.right'), 34);
     expect(saved.conditionsNote, 'Slept badly');
+    expect(saved.value('bp_systolic'), 128); // (130 + 126) / 2
+    expect(saved.value('bp_diastolic'), 82); // (84 + 80) / 2
+    final checks = await bpStore.all();
+    expect(checks.length, 1);
+    expect(checks.single.pulse, 68);
 
     // Results: waist first, BMI after body fat, body fat labelled estimate.
     final en = texts['en']!;
@@ -144,6 +161,11 @@ void main() {
     await tester.scrollUntilVisible(find.text(en['res.bf.estimate_label']!), 200);
     expect(find.text(en['res.bf.estimate_label']!), findsOneWidget);
     await tester.scrollUntilVisible(find.text(en['res.bmi.note']!), 200);
+    // Blood pressure card: average of readings 2 and 3, with MAP.
+    await tester.scrollUntilVisible(find.byKey(const Key('bp.result')), 200);
+    expect(find.text('128/82 mmHg'), findsOneWidget);
+    expect(find.text('Mean arterial pressure (MAP): 97 mmHg'), findsOneWidget);
+    expect(find.text(en['bp.level.raised']!), findsOneWidget);
     await tester.scrollUntilVisible(
         find.textContaining('${en['meas.field.bicep_relaxed.label']}:'), 200);
   });
@@ -155,6 +177,7 @@ void main() {
       language: language,
       fields: fields,
       store: InMemoryMeasurementStore(),
+      bpStore: InMemoryBpStore(),
     ));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('log')));

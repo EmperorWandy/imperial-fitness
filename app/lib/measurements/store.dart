@@ -8,6 +8,7 @@ import 'dart:convert';
 
 import 'package:sqflite/sqflite.dart';
 
+import '../data/app_database.dart';
 import 'session.dart';
 
 abstract class MeasurementStore {
@@ -17,24 +18,7 @@ abstract class MeasurementStore {
 }
 
 class SqliteMeasurementStore implements MeasurementStore {
-  Database? _db;
-
-  Future<Database> _open() async {
-    if (_db != null) return _db!;
-    final dir = await getDatabasesPath();
-    _db = await openDatabase(
-      '$dir/imperial_fitness.db',
-      version: 1,
-      onCreate: (db, version) => db.execute('''
-        CREATE TABLE measurement_sessions (
-          id INTEGER PRIMARY KEY AUTOINCREMENT,
-          measured_at TEXT NOT NULL,
-          data TEXT NOT NULL
-        )
-      '''),
-    );
-    return _db!;
-  }
+  Future<Database> _open() => openAppDatabase();
 
   @override
   Future<MeasurementSession?> latest() async {

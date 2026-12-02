@@ -8,6 +8,8 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../heart/blood_pressure.dart';
+import '../heart/bp_widgets.dart';
 import '../l10n/strings.dart';
 import '../ui/common.dart';
 import 'field_def.dart';
@@ -16,10 +18,22 @@ import 'results.dart';
 import 'session.dart';
 
 class ResultsScreen extends StatefulWidget {
-  const ResultsScreen({super.key, required this.session, required this.fields});
+  const ResultsScreen({
+    super.key,
+    required this.session,
+    required this.fields,
+    this.bpCheck,
+    this.bpAdvice = DoctorAdvice.none,
+  });
 
   final MeasurementSession session;
   final List<FieldDef> fields;
+
+  /// The three-reading blood pressure check taken in this session, if any.
+  final BpCheck? bpCheck;
+
+  /// Doctor message for that check, worked out from earlier checks.
+  final DoctorAdvice bpAdvice;
 
   @override
   State<ResultsScreen> createState() => _ResultsScreenState();
@@ -132,14 +146,17 @@ class _ResultsScreenState extends State<ResultsScreen> {
         lines: [s.t('res.bmi.${r.bmiCategory}'), s.t('res.bmi.note')],
       ));
     }
-    // 7. Blood pressure.
-    if (r.bpRisk != null) {
+    // 7. Blood pressure: the full card when three readings were taken,
+    // otherwise (older sessions) just the level.
+    if (widget.bpCheck != null) {
+      cards.add(BpResultCard(check: widget.bpCheck!, advice: widget.bpAdvice));
+    } else if (r.bpLevel != null) {
       cards.add(_ResultCard(
         title: s.t('res.bp.title'),
         value: '${r.systolic}/${r.diastolic} mmHg',
-        chip: level(r.bpRisk!),
-        colour: riskColour(r.bpRisk!),
-        lines: [s.t('res.bp.${r.bpRisk!.name}')],
+        chip: s.t('bp.level.${r.bpLevel!.name}'),
+        colour: riskColour(bpRiskColourLevel(r.bpLevel!)),
+        lines: [s.t('bp.msg.${r.bpLevel!.name}')],
       ));
     }
     // 8. Left/right balance.

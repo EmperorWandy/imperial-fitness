@@ -6,13 +6,18 @@
 //
 // Flow:
 //   1. "Before you start": preparation checklist, sex, age, unit, callipers
-//   2. One step per field (skinfolds only if the user has callipers)
+//   2. One step per field (skinfolds only if the user has callipers). The
+//      blood pressure step takes three readings at once, top and bottom
+//      numbers together, and saves the average of readings 2 and 3.
 //   3. A note about anything that could affect today's readings
 //   4. Save on the phone, then open the results screen
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../heart/blood_pressure.dart';
+import '../heart/bp_store.dart';
+import '../heart/bp_widgets.dart';
 import '../l10n/strings.dart';
 import '../ui/common.dart';
 import 'field_def.dart';
@@ -27,12 +32,17 @@ class LogMeasurementsScreen extends StatefulWidget {
     super.key,
     required this.fields,
     required this.store,
+    required this.bpStore,
     this.previous,
     this.now,
   });
 
   final List<FieldDef> fields;
   final MeasurementStore store;
+
+  /// Blood pressure checks are also saved here, so the "see a doctor" rule
+  /// can compare with checks from the "Check blood pressure" screen.
+  final BpStore bpStore;
 
   /// Last saved session, used to skip first-visit fields and prefill choices.
   final MeasurementSession? previous;
@@ -61,6 +71,9 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
   /// Three text boxes (first, second, third reading) for every value key.
   final Map<String, List<TextEditingController>> _boxes = {};
 
+  /// The blood pressure step's boxes (three readings, top and bottom).
+  final _bp = BpEntry();
+
   @override
   void initState() {
     super.initState();
@@ -76,6 +89,7 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
   void dispose() {
     _ageCtrl.dispose();
     _noteCtrl.dispose();
+    _bp.dispose();
     for (final list in _boxes.values) {
       for (final c in list) {
         c.dispose();
@@ -125,6 +139,10 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
 
   /// Checks the current step. Returns an error key, or null if it is fine.
   String? _validate(FieldDef f) {
+    if (f.id == bpSystolicId) {
+      if (_bp.isEmpty && f.optional) return null;
+      return _bp.validate();
+    }
     for (final key in f.valueKeys) {
       final r = _readings(f, key);
       if (r == null) return 'meas.not_number';
@@ -158,6 +176,7 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
     if (_page >= 0 && _page < _steps.length) {
       final f = _steps[_page];
       if (skipping) {
+        if (f.id == bpSystolicId) _bp.clear();
         for (final key in f.valueKeys) {
           for (final c in _boxesFor(key)) {
             c.clear();
@@ -192,7 +211,15 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
       ageYears: int.parse(_ageCtrl.text.trim()),
       conditionsNote: _noteCtrl.text.trim().isEmpty ? null : _noteCtrl.text.trim(),
     );
+    BpCheck? bpCheck;
     for (final f in _steps) {
+      if (f.id == bpSystolicId) {
+        if (_bp.isEmpty) continue;
+        bpCheck = BpCheck(measuredAt: session.measuredAt, readings: _bp.readings());
+        session.values[bpSystolicId] = bpCheck.systolic;
+        session.values[bpDiastolicId] = bpCheck.diastolic;
+        continue;
+      }
       for (final key in f.valueKeys) {
         final v = finalValue(_readings(f, key) ?? const []);
         if (v != null) session.values[key] = v;
@@ -200,9 +227,19 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
     }
     carryForwardFirstAssessment(widget.fields, session, widget.previous);
     await widget.store.save(session);
+    var advice = DoctorAdvice.none;
+    if (bpCheck != null) {
+      advice = doctorAdvice(bpCheck, await widget.bpStore.all());
+      await widget.bpStore.save(bpCheck);
+    }
     if (!mounted) return;
     Navigator.of(context).pushReplacement(MaterialPageRoute(
-      builder: (_) => ResultsScreen(session: session, fields: widget.fields),
+      builder: (_) => ResultsScreen(
+        session: session,
+        fields: widget.fields,
+        bpCheck: bpCheck,
+        bpAdvice: advice,
+      ),
     ));
   }
 
@@ -358,7 +395,12 @@ class _LogMeasurementsScreenState extends State<LogMeasurementsScreen> {
             child: Text(s.t('meas.optional'), style: theme.textTheme.bodySmall),
           ),
         const SizedBox(height: 16),
-        for (final key in f.valueKeys) _sideInputs(s, f, key),
+        if (f.id == bpSystolicId) ...[
+          const BpPrepList(),
+          const SizedBox(height: 8),
+          BpReadingsInput(entry: _bp, onChanged: () => setState(() => _error = null)),
+        ] else
+          for (final key in f.valueKeys) _sideInputs(s, f, key),
         if (_error != null) _errorText(s),
       ],
     );

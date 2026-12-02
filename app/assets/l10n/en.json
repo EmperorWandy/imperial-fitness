@@ -63,10 +63,10 @@
   "meas.field.weight.how": "Use the same scale each time and wear light clothing.",
   "meas.field.resting_heart_rate.label": "Resting heart rate",
   "meas.field.resting_heart_rate.how": "Sit quietly for 5 minutes, then count your heartbeats for 60 seconds.",
-  "meas.field.bp_systolic.label": "Blood pressure (top number)",
-  "meas.field.bp_systolic.how": "Sit for 5 minutes first. Rest your arm on a table at heart level. Enter the top number.",
+  "meas.field.bp_systolic.label": "Blood pressure",
+  "meas.field.bp_systolic.how": "Sit for 5 minutes first. Rest your arm on a table at heart level. Take 3 readings, 1 minute apart, and enter the top and bottom number of each one.",
   "meas.field.bp_diastolic.label": "Blood pressure (bottom number)",
-  "meas.field.bp_diastolic.how": "From the same reading, enter the bottom number.",
+  "meas.field.bp_diastolic.how": "Entered with the top number on the blood pressure step.",
   "meas.field.wingspan.label": "Wingspan",
   "meas.field.wingspan.how": "Hold your arms out level at shoulder height. Measure from fingertip to fingertip. First visit only.",
   "meas.field.neck.label": "Neck",
@@ -159,9 +159,6 @@
   "res.bmi.note": "BMI cannot tell muscle from fat, so read it together with your waist and body fat.",
 
   "res.bp.title": "Blood pressure",
-  "res.bp.healthy": "Below the warning level.",
-  "res.bp.increased": "Your blood pressure is high. Keep to light exercise and check with a health worker.",
-  "res.bp.high": "Your blood pressure is very high. Please see a doctor before you exercise.",
 
   "res.sides.title": "Left and right balance",
   "res.sides.ok": "All your left and right readings are within 1.3 cm (0.5 in). Good balance.",
@@ -176,5 +173,142 @@
   "res.level.healthy": "Healthy",
   "res.level.increased": "Increased risk",
   "res.level.high": "High risk",
-  "res.level.estimate": "Estimate"
+  "res.level.estimate": "Estimate",
+
+  "home.bp_button": "Check blood pressure",
+  "home.plan_button": "Heart health plan",
+  "home.last_bp": "Last blood pressure: {value} mmHg",
+
+  "bp.title": "Check blood pressure",
+
+  "bp.prep.title": "Before you start",
+
+  "bp.prep1": "For 30 minutes before, do not smoke, drink coffee or exercise. Use the toilet first if you need to.",
+
+  "bp.prep2": "Sit in a quiet place with your back supported and both feet flat on the floor. Rest for 5 minutes and do not talk.",
+
+  "bp.prep3": "Use the arm you do not write with. Rest it on a table so the cuff is at the level of your heart.",
+
+  "bp.prep4": "Use a cuff that fits your arm. A cuff that is too small gives a reading that is too high.",
+
+  "bp.prep5": "Take 3 readings, 1 minute apart. The app uses the average of the 2nd and 3rd.",
+
+  "bp.reading_n": "Reading {n}",
+
+  "bp.top": "Top",
+
+  "bp.bottom": "Bottom",
+
+  "bp.pulse": "Pulse",
+
+  "bp.pulse_optional": "Pulse is optional. Enter it if your monitor shows it.",
+
+  "bp.need_three": "Enter the top and bottom numbers for all 3 readings.",
+
+  "bp.check_numbers": "Some numbers look wrong. The top number should be bigger than the bottom one. Check and try again.",
+
+  "bp.save": "Save and see result",
+
+  "bp.done": "Done",
+
+  "bp.result.title": "Your blood pressure",
+  "bp.result.value": "{value} mmHg",
+  "bp.result.from": "Average of readings 2 and 3.",
+  "bp.result.map": "Mean arterial pressure (MAP): {value} mmHg",
+  "bp.result.pulse": "Pulse: {value} beats a minute",
+
+  "bp.history.title": "Earlier checks",
+  "bp.history.none": "No earlier checks yet.",
+
+  "bp.level.normal": "Normal",
+  "bp.level.raised": "Raised",
+  "bp.level.high": "High",
+  "bp.level.veryHigh": "Very high",
+  "bp.level.severe": "Severe",
+
+  "bp.msg.normal": "Your blood pressure is in the normal range. Keep active to keep it there.",
+  "bp.msg.raised": "Your blood pressure is above normal, but below the high level. Regular moderate exercise, like the Heart health plan, can bring it down. Check it again in 4 weeks.",
+  "bp.msg.high": "Your blood pressure is at the high level (140/90 or more).",
+  "bp.msg.veryHigh": "Your blood pressure is very high (160/100 or more).",
+  "bp.msg.severe": "Your blood pressure is dangerously high (180/110 or more).",
+
+  "bp.advice.recheck": "Check it again on another day within the next week. If it is still 140/90 or more, see a doctor.",
+  "bp.advice.seeDoctor": "This is the second day at 140/90 or more. Please see a doctor or visit a health centre to have it checked, and ask them before you start the Heart health plan.",
+  "bp.advice.seeDoctorSoon": "Please see a doctor soon. Until then, keep to light activity such as easy walking.",
+  "bp.advice.doctorBeforeExercise": "Please do not exercise until a doctor says it is safe. If you also have chest pain, a very bad headache, trouble breathing or weakness on one side of the body, go to a hospital now.",
+
+  "plan.title": "Heart health plan",
+
+  "plan.intro": "8 weeks of brisk walking and low-impact aerobics, 3 times a week. Each session takes 30 to 40 minutes, with a warm-up and a cool-down.",
+
+  "plan.who": "Made for adults whose blood pressure is raised (120/80 to 139/89) and who are not on blood pressure medicine.",
+
+  "plan.your_numbers": "Your numbers",
+
+  "plan.age": "Age in years",
+
+  "plan.rhr": "Resting heart rate (beats a minute)",
+
+  "plan.rhr_hint": "Sit quietly for 5 minutes, then count your pulse for 60 seconds. You can also use the pulse from your blood pressure monitor.",
+
+  "plan.max_hr": "Estimated maximum heart rate: {value} beats a minute",
+
+  "plan.enter_numbers": "Enter your age and resting heart rate to see your target heart rate for each week.",
+
+  "plan.bad_numbers": "Check your numbers. Age should be 16 to 99 and resting heart rate 35 to 110.",
+
+  "plan.week0": "Before week 1, check your blood pressure. Check it again after week 8 to see your change.",
+
+  "plan.week_title": "Week {n}",
+
+  "plan.phase.familiarisation": "Getting started",
+  "plan.phase.progression": "Building up",
+  "plan.phase.maintenance": "Keeping it up",
+
+  "plan.week.minutes": "{minutes} minutes of brisk walking or aerobics, 3 times this week",
+  "plan.week.minutes_range": "{min} to {max} minutes of brisk walking or aerobics, 3 times this week",
+  "plan.week.hrr": "Effort: {low}% to {high}% of your heart rate reserve",
+  "plan.week.zone": "Target heart rate: {low} to {high} beats a minute",
+  "plan.week.rpe": "How hard it should feel: {rpe} on the 6 to 20 scale",
+
+  "plan.session.title": "Every session",
+  "plan.session.warmup": "Warm-up, 5 minutes: march on the spot, then walk slowly. Add heel-to-toe walking, shoulder rolls, arm circles, gentle trunk turns and ankle circles.",
+  "plan.session.main": "Main part: brisk walking, mixed with low-impact moves that keep one foot on the ground: marching with arm swings, step-touch, heel digs, toe taps, knee lifts, grapevine, side steps, hamstring curls and gentle squats.",
+  "plan.session.cooldown": "Cool-down, 5 minutes: walk slowly, then stretch your calves, thighs, hips, chest and shoulders. Hold each stretch for 20 to 30 seconds.",
+  "plan.session.music": "You can do the moves to music you enjoy, including Nigerian music, at a steady, medium beat.",
+
+  "plan.checks.title": "Check yourself at 10, 20 and 30 minutes",
+  "plan.checks.hr": "Heart rate: are you inside this week's target?",
+  "plan.checks.rpe": "Effort: how hard does it feel on the 6 to 20 scale? Aim for this week's number.",
+  "plan.checks.talk": "Talk test: you should be able to talk in short sentences, but not sing.",
+
+  "plan.stop.title": "Stop at once if you feel",
+  "plan.stop.list": "Chest pain, very bad breathlessness, dizziness or an injury. If chest pain does not go away with rest, get medical help now.",
+
+  "plan.bp_warning.seeDoctor": "Your last blood pressure check says see a doctor. Please ask a doctor before you start this plan.",
+  "plan.bp_warning.seeDoctorSoon": "Your last blood pressure was 160/100 or more. Please see a doctor before you start this plan.",
+  "plan.bp_warning.doctorBeforeExercise": "Your last blood pressure was 180/110 or more. Do not start this plan until a doctor says it is safe.",
+
+  "why.title": "Why this?",
+  "why.source": "Sources: {sources}",
+  "why.bp_method.text": "Your first reading is often higher while your body settles, so the app uses the average of the 2nd and 3rd. This is the method used in an 8-week study of Lagos teachers, and it is what international guidelines advise.",
+  "why.bp_method.source": "Akinwande (2026); Unger et al. (2020)",
+  "why.bp_levels.text": "The levels follow the study's bands: below 120/80 is normal and 120/80 to 139/89 is raised. Raised blood pressure is common in Nigeria, and many people who have it do not know.",
+  "why.bp_levels.source": "Akinwande (2026); Chobanian et al. (2003); Adeloye et al. (2021)",
+  "why.bp_doctor.text": "Blood pressure changes from day to day, so one high reading is not enough. 140/90 or more on two different days is the level at which doctors confirm high blood pressure.",
+  "why.bp_doctor.source": "Akinwande (2026); Unger et al. (2020); World Health Organization (2021)",
+  "why.bp_small_drop.text": "Small drops matter. In large treatment trials, every 5 mmHg fall in the top number cut the risk of major heart problems and stroke by about one tenth.",
+  "why.bp_small_drop.source": "Blood Pressure Lowering Treatment Trialists' Collaboration (2021)",
+  "why.map.text": "MAP is the average pressure pushing blood round your body during one heartbeat. It is worked out as the bottom number plus one third of the gap between top and bottom.",
+  "why.map.source": "Akinwande (2026)",
+  "why.plan.text": "This plan is based on an 8-week study of Lagos teachers with raised blood pressure. Studies around the world and in Africa show that regular moderate aerobic exercise lowers blood pressure.",
+  "why.plan.source": "Akinwande (2026); Edwards et al. (2023); Leeyio et al. (2025)",
+  "why.plan_dose.text": "Three 30-minute sessions a week is the study's dose. The World Health Organization advises at least 150 minutes of moderate activity a week, so walking on other days adds to the benefit.",
+  "why.plan_dose.source": "Akinwande (2026); Bull et al. (2020); Pescatello et al. (2019)",
+  "why.hr_zone.text": "Your target is worked out from your age and resting heart rate (the Karvonen method). Maximum heart rate is estimated as 206.9 minus 0.67 times your age. 40% to 59% of your heart rate reserve is moderate effort.",
+  "why.hr_zone.source": "Karvonen, Kentala and Mustala (1957); Tanaka, Monahan and Seals (2001); American College of Sports Medicine (2021)",
+  "why.effort.text": "Heart rate, the 6 to 20 effort scale and the talk test were the three checks used in the study. If you have no heart rate monitor, the effort scale and the talk test still work.",
+  "why.effort.source": "Akinwande (2026); Borg (1982); American College of Sports Medicine (2021)",
+  "why.moves.text": "The warm-up, main moves and cool-down are the ones used in the study, adapted from a walking-for-fitness guide by a University of Lagos professor. Lagos studies have also used aerobic dance to Nigerian music with workers and staff.",
+  "why.moves.source": "Akinwande (2026); Otinwa (2010); Otinwa and Akinyemi (2019); Awopetu, Esan, Adebero and Ademola (2018)"
 }

@@ -6,6 +6,11 @@ import 'dart:convert';
 import 'field_def.dart';
 import 'indicators.dart';
 
+/// Field ids for blood pressure. Both are filled from one three-reading
+/// check (see lib/heart/blood_pressure.dart).
+const bpSystolicId = 'bp_systolic';
+const bpDiastolicId = 'bp_diastolic';
+
 class MeasurementSession {
   MeasurementSession({
     this.id,
@@ -80,9 +85,13 @@ class FlowOptions {
 /// * Skinfolds only appear when the user has callipers, and only the three
 ///   sites used for their sex (see indicators.md, section 6).
 /// * First-assessment fields are skipped once they have a saved value.
+/// * Blood pressure is one step: the top and bottom numbers of all three
+///   readings are typed together on the "bp_systolic" step, so there is no
+///   separate "bp_diastolic" step.
 List<FieldDef> stepsFor(List<FieldDef> all, FlowOptions options) {
   final skinfolds = skinfoldSitesFor(options.sex).toSet();
   return all.where((f) {
+    if (f.id == bpDiastolicId) return false;
     if (f.group == 'skinfolds') {
       return options.hasCallipers && skinfolds.contains(f.id);
     }
